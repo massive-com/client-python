@@ -43,6 +43,7 @@ class MinuteSnapshot:
 @modelclass
 class IndicesSession:
     "Contains data for the most recent daily bar in an options contract."
+
     change: Optional[float] = None
     change_percent: Optional[float] = None
     close: Optional[float] = None
@@ -66,6 +67,8 @@ class IndicesSnapshot:
     session: Optional[IndicesSession] = None
     error: Optional[str] = None
     message: Optional[str] = None
+    last_updated: Optional[int] = None
+    timeframe: Optional[str] = None
 
     @staticmethod
     def from_dict(d):
@@ -80,12 +83,15 @@ class IndicesSnapshot:
             ),
             error=d.get("error", None),
             message=d.get("message", None),
+            last_updated=d.get("last_updated", None),
+            timeframe=d.get("timeframe", None),
         )
 
 
 @modelclass
 class TickerSnapshot:
     "Contains the most up-to-date market data for all traded ticker symbols."
+
     day: Optional[Agg] = None
     last_quote: Optional[LastQuote] = None
     last_trade: Optional[LastTrade] = None
@@ -120,6 +126,7 @@ class TickerSnapshot:
 @modelclass
 class DayOptionContractSnapshot:
     "Contains data for the most recent daily bar in an options contract."
+
     change: Optional[float] = None
     change_percent: Optional[float] = None
     close: Optional[float] = None
@@ -139,6 +146,7 @@ class DayOptionContractSnapshot:
 @modelclass
 class OptionDetails:
     "Contains details for an options contract."
+
     contract_type: Optional[str] = None
     exercise_style: Optional[str] = None
     expiration_date: Optional[str] = None
@@ -154,6 +162,7 @@ class OptionDetails:
 @modelclass
 class LastQuoteOptionContractSnapshot:
     "Contains data for the most recent quote in an options contract."
+
     ask: Optional[float] = None
     ask_size: Optional[float] = None
     bid: Optional[float] = None
@@ -161,6 +170,8 @@ class LastQuoteOptionContractSnapshot:
     last_updated: Optional[int] = None
     midpoint: Optional[float] = None
     timeframe: Optional[str] = None
+    ask_exchange: Optional[int] = None
+    bid_exchange: Optional[int] = None
 
     @staticmethod
     def from_dict(d):
@@ -170,6 +181,7 @@ class LastQuoteOptionContractSnapshot:
 @modelclass
 class LastTradeOptionContractSnapshot:
     "Contains data for the most recent trade for an options contract."
+
     price: Optional[float] = None
     sip_timestamp: Optional[int] = None
     size: Optional[int] = None
@@ -185,6 +197,7 @@ class LastTradeOptionContractSnapshot:
 @modelclass
 class Greeks:
     "Contains data for the greeks in an options contract."
+
     delta: Optional[float] = None
     gamma: Optional[float] = None
     theta: Optional[float] = None
@@ -198,6 +211,7 @@ class Greeks:
 @modelclass
 class UnderlyingAsset:
     "Contains data for the underlying stock in an options contract."
+
     change_to_break_even: Optional[float] = None
     last_updated: Optional[int] = None
     price: Optional[float] = None
@@ -213,6 +227,7 @@ class UnderlyingAsset:
 @modelclass
 class OptionContractSnapshot:
     "Contains data for the snapshot of an option contract of a stock equity."
+
     break_even_price: Optional[float] = None
     day: Optional[DayOptionContractSnapshot] = None
     details: Optional[OptionDetails] = None
@@ -261,6 +276,7 @@ class OptionContractSnapshot:
 @modelclass
 class OrderBookQuote:
     "Contains data for a book bid or ask."
+
     price: Optional[float] = None
     exchange_shares: Optional[Dict[str, float]] = None
 
@@ -275,6 +291,7 @@ class OrderBookQuote:
 @modelclass
 class SnapshotTickerFullBook:
     "Contains the current level 2 book of a single ticker. This is the combined book from all of the exchanges."
+
     ticker: Optional[str] = None
     bids: Optional[List[OrderBookQuote]] = None
     asks: Optional[List[OrderBookQuote]] = None
@@ -326,6 +343,8 @@ class UniversalSnapshotSession:
     vwap: Optional[float] = None
     last_updated: Optional[int] = None
     fractional_volume: Optional[str] = None
+    overnight_trading_change: Optional[float] = None
+    overnight_trading_change_percent: Optional[float] = None
 
     @staticmethod
     def from_dict(d):
@@ -348,6 +367,8 @@ class UniversalSnapshotSession:
             vwap=d.get("vwap"),
             last_updated=d.get("last_updated"),
             fractional_volume=d.get("decimal_volume"),
+            overnight_trading_change=d.get("overnight_trading_change"),
+            overnight_trading_change_percent=d.get("overnight_trading_change_percent"),
         )
 
 

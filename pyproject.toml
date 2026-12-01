@@ -24,23 +24,23 @@ packages = [
 ]
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.10"
 urllib3 = ">=1.26.9"
 websockets = ">=14.0"
 certifi = ">=2022.5.18,<2027.0.0"
 
 [tool.poetry.dev-dependencies]
-black = "^24.8.0"
-mypy = "^1.19"
+black = "^26.3.1"
+mypy = "^2.4"
 types-urllib3 = "^1.26.25"
-Sphinx = "^7.4.7"
+Sphinx = "^8.1.3"
 sphinx-rtd-theme = "^3.1.0"
 # keep this in sync with docs/requirements.txt for readthedocs.org
-sphinx-autodoc-typehints = "^2.3.0"
+sphinx-autodoc-typehints = "^3.0.1"
 types-certifi = "^2021.10.8"
-types-setuptools = "^81.0.0"
-pook = "^2.1.4"
-orjson = "^3.11.5"
+types-setuptools = "^84.2.0"
+pook = "^2.1.6"
+orjson = "^3.11.6"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]

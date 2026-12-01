@@ -8,7 +8,7 @@ For details, see our [rebrand announcement blog post](https://massive.com/blog/p
 
 ## Prerequisites
 
-Before installing the Massive Python client, ensure your environment has Python 3.9 or higher.
+Before installing the Massive Python client, ensure your environment has Python 3.10 or higher.
 
 ## Install
 
@@ -22,6 +22,14 @@ pip install -U massive
 To get started, please see the [Getting Started](https://massive.com/docs/stocks/getting-started) section in our docs, view the [examples](./examples) directory for code snippets.
 
 The free tier of our API comes with usage limitations, potentially leading to rate limit errors if these are exceeded. For uninterrupted access and to support larger data requirements, we recommend reviewing our [subscription plans](https://massive.com/pricing), which are tailored for a wide range of needs from development to high-demand applications. Refer to our pricing page for detailed information on limits and features to ensure a seamless experience, especially for real-time data processing.
+
+## AI tools
+
+Coding with Claude, Cursor, ChatGPT, or another AI assistant? Give it direct access to Massive data and docs:
+
+- **MCP server**: connect your MCP client to the hosted server at `https://mcp.massive.com/`. See the [AI Tools quickstart](https://massive.com/docs/ai-tools/quickstart) for setup in each client.
+- **llms.txt**: point your agent at [`https://massive.com/docs/llms.txt`](https://massive.com/docs/llms.txt) for an LLM-friendly index of the Massive docs.
+- **Skills plugin**: install the Massive plugin from [massive-com/ai](https://github.com/massive-com/ai) to teach your assistant how to use the API correctly: hosts, auth, entitlements, and accurate historical data. In Claude Code, run `/plugin marketplace add massive-com/ai`, then `/plugin install massive@massive-plugins`.
 
 ## REST API Client
 Import the RESTClient.
@@ -127,6 +135,99 @@ print(len(options_chain))
 
 Also, please refer to the API documentation to get a full understanding of how the API works and the supported arguments. All required arguments are annotated with red asterisks " * " and argument examples are set.
 
+## Network Configuration
+
+Options for corporate networks, proxies, and multithreaded use. They apply to both `RESTClient` and `WebSocketClient` unless noted.
+
+### Custom CA certificates (`certificate verify failed`)
+
+If you're behind a corporate firewall that inspects TLS traffic, requests can fail with `SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`. Point the client at your company's CA bundle.
+
+**With environment variables (no code changes):**
+
+```bash
+export SSL_CERT_FILE=/path/to/corporate-ca-bundle.pem
+# or, if you already set this for the requests library:
+export REQUESTS_CA_BUNDLE=/path/to/corporate-ca-bundle.pem
+```
+
+**In code:**
+
+```python
+from massive import RESTClient, WebSocketClient
+
+client = RESTClient(ca_certs="/path/to/corporate-ca-bundle.pem")
+ws_client = WebSocketClient(ca_certs="/path/to/corporate-ca-bundle.pem")
+```
+
+The client uses the first one it finds: `ca_certs`, then `SSL_CERT_FILE`, then `REQUESTS_CA_BUNDLE`, then the bundled [certifi](https://pypi.org/project/certifi/) certificates. If an environment variable points to a file that doesn't exist, it's skipped and a warning is logged.
+
+The bundle replaces certifi, so it must also include the public root certificates. If you only have your company's root certificate, add it to certifi's bundle:
+
+```bash
+cat "$(python -m certifi)" corporate-root.pem > corporate-ca-bundle.pem
+```
+
+### Proxies
+
+**REST:** pass the proxy URL. `RESTClient` doesn't read `HTTPS_PROXY` on its own, so existing setups keep connecting the same way.
+
+```python
+import os
+from massive import RESTClient
+
+client = RESTClient(proxy="http://proxy.example.com:8080")
+
+# with a username and password
+client = RESTClient(proxy="http://user:password@proxy.example.com:8080")
+
+# use the proxy from your environment, like the requests library does
+client = RESTClient(proxy=os.environ.get("HTTPS_PROXY"))
+```
+
+**WebSocket:** `WebSocketClient` already uses the proxy from `HTTPS_PROXY` / `HTTP_PROXY` (and respects `NO_PROXY`). To set one explicitly, or to turn it off, pass `proxy` to `run()` or `connect()`:
+
+```python
+ws_client = WebSocketClient(subscriptions=["T.AAPL"])
+ws_client.run(handle_msg, proxy="http://user:password@proxy.example.com:8080")
+# ws_client.run(handle_msg, proxy=None)  # connect directly, ignoring HTTPS_PROXY
+```
+
+**Behind a proxy that inspects TLS**, you'll usually need both:
+
+```python
+client = RESTClient(
+    proxy="http://proxy.example.com:8080",
+    ca_certs="/path/to/corporate-ca-bundle.pem",
+)
+```
+
+### Using the REST client from multiple threads
+
+`RESTClient` can be shared across threads. It keeps up to `maxsize` connections (default 10) open for reuse, so set it to at least the number of threads making requests at the same time. Otherwise, extra threads open new connections and redo the TLS handshake on most requests.
+
+```python
+from concurrent.futures import ThreadPoolExecutor
+from massive import RESTClient
+
+client = RESTClient(maxsize=20)
+tickers = ["AAPL", "MSFT", "NVDA", "AMZN"]
+
+with ThreadPoolExecutor(max_workers=20) as pool:
+    results = list(pool.map(lambda t: client.get_previous_close_agg(t), tickers))
+```
+
+Note that `num_pools` doesn't help here: it's the number of different *hosts* the client keeps connections for, and the client only talks to one.
+
+### Other connection options
+
+Any other [urllib3 pool option](https://urllib3.readthedocs.io/en/stable/reference/urllib3.connectionpool.html#urllib3.HTTPConnectionPool) can be passed with `connection_pool_kw`. These take precedence over the client's defaults, so avoid overriding `headers`, which carries your API key.
+
+```python
+# wait for a free connection instead of opening extra ones beyond maxsize
+client = RESTClient(maxsize=4, connection_pool_kw={"block": True})
+```
+
 ## Debugging with RESTClient
 
 Sometimes you may find it useful to see the actual request and response details while working with the API. The `RESTClient` allows for this through its `trace=True` option.
@@ -190,6 +291,8 @@ We will respond to issues within at most 3 weeks.
 We're also open to volunteers if you want to submit a PR for any open issues but
 please discuss it with us beforehand. PRs that aren't linked to an existing issue or
 discussed with us ahead of time will generally be declined.
+
+If you use an AI coding agent to work on this repo, it should read [AGENTS.md](./AGENTS.md), which covers the project layout, build and test commands, and which files are generated.
 
 ### Development
 
