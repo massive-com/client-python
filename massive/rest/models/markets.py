@@ -73,6 +73,7 @@ class MarketStatus:
     exchanges: Optional[MarketExchanges] = None
     indicesGroups: Optional[MarketIndices] = None
     market: Optional[str] = None
+    overnight: Optional[bool] = None
     server_time: Optional[str] = None
 
     @staticmethod
@@ -96,5 +97,6 @@ class MarketStatus:
                 else MarketIndices.from_dict(d["indicesGroups"])
             ),
             market=d.get("market", None),
+            overnight=d.get("overnight", None),
             server_time=d.get("serverTime", None),
         )
