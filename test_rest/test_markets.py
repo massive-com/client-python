@@ -136,6 +136,38 @@ class MarketsTest(BaseTest):
                 nasdaq="extended-hours", nyse="extended-hours", otc="extended-hours"
             ),
             market="extended-hours",
+            overnight=False,
             server_time="2022-04-28T16:48:08-04:00",
+        )
+        self.assertEqual(status, expected)
+
+    def test_market_status_overnight(self):
+        # During the overnight session (9:00 PM to 4:00 AM ET), earlyHours and
+        # afterHours are both false; only overnight identifies the session.
+        status = MarketStatus.from_dict(
+            {
+                "market": "extended-hours",
+                "earlyHours": False,
+                "afterHours": False,
+                "overnight": True,
+                "serverTime": "2026-12-07T23:15:00-05:00",
+                "exchanges": {
+                    "nyse": "extended-hours",
+                    "nasdaq": "extended-hours",
+                    "otc": "extended-hours",
+                },
+                "currencies": {"fx": "open", "crypto": "open"},
+            }
+        )
+        expected = MarketStatus(
+            after_hours=False,
+            currencies=MarketCurrencies(crypto="open", fx="open"),
+            early_hours=False,
+            exchanges=MarketExchanges(
+                nasdaq="extended-hours", nyse="extended-hours", otc="extended-hours"
+            ),
+            market="extended-hours",
+            overnight=True,
+            server_time="2026-12-07T23:15:00-05:00",
         )
         self.assertEqual(status, expected)
