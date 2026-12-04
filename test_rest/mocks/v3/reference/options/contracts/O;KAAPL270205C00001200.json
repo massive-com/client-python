@@ -1,0 +1,29 @@
+{
+    "results": {
+        "cfi": "OCEMCS",
+        "contract_type": "call",
+        "exercise_style": "european",
+        "expiration_date": "2027-02-05",
+        "primary_exchange": "XCBO",
+        "shares_per_contract": 1,
+        "strike_price": 1.2,
+        "ticker": "O:KAAPL270205C00001200",
+        "underlying_ticker": "KAAPL",
+        "additional_underlyings": [
+            {
+                "type": "currency",
+                "underlying": "USD",
+                "amount": 1
+            }
+        ],
+        "type": "binary",
+        "underlying_type": "kpi",
+        "company_ticker": "AAPL",
+        "metric": "Earnings Per Share ($/share)",
+        "report_time": "PM",
+        "reporting_period": "2027Q1",
+        "scale": 1
+    },
+    "status": "OK",
+    "request_id": "6009e4fd73aecf2dea1b15c603e69f24"
+}

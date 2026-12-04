@@ -22,7 +22,7 @@ class OptionsContract:
     additional_underlyings: Optional[List[Underlying]] = None
     cfi: Optional[str] = None
     contract_type: Optional[str] = None
-    correction: Optional[str] = None
+    correction: Optional[int] = None
     exercise_style: Optional[str] = None
     expiration_date: Optional[str] = None
     primary_exchange: Optional[str] = None
@@ -30,6 +30,13 @@ class OptionsContract:
     strike_price: Optional[float] = None
     ticker: Optional[str] = None
     underlying_ticker: Optional[str] = None
+    type: Optional[str] = None
+    underlying_type: Optional[str] = None
+    company_ticker: Optional[str] = None
+    metric: Optional[str] = None
+    reporting_period: Optional[str] = None
+    report_time: Optional[str] = None
+    scale: Optional[int] = None
 
     @staticmethod
     def from_dict(d):
@@ -47,9 +54,15 @@ class OptionsContract:
             primary_exchange=d.get("primary_exchange", None),
             shares_per_contract=d.get("shares_per_contract", None),
             strike_price=d.get("strike_price", None),
-            size=d.get("size", None),
             ticker=d.get("ticker", None),
             underlying_ticker=d.get("underlying_ticker", None),
+            type=d.get("type", None),
+            underlying_type=d.get("underlying_type", None),
+            company_ticker=d.get("company_ticker", None),
+            metric=d.get("metric", None),
+            reporting_period=d.get("reporting_period", None),
+            report_time=d.get("report_time", None),
+            scale=d.get("scale", None),
         )
 
 

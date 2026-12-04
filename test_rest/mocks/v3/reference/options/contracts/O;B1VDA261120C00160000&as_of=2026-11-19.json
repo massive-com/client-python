@@ -1,0 +1,24 @@
+{
+    "results": {
+        "cfi": "OCESCS",
+        "contract_type": "call",
+        "exercise_style": "european",
+        "expiration_date": "2026-11-20",
+        "primary_exchange": "XASE",
+        "shares_per_contract": 100,
+        "strike_price": 160,
+        "ticker": "O:B1VDA261120C00160000",
+        "underlying_ticker": "NVDA",
+        "additional_underlyings": [
+            {
+                "type": "currency",
+                "underlying": "USD",
+                "amount": 100
+            }
+        ],
+        "type": "binary",
+        "underlying_type": "equity"
+    },
+    "status": "OK",
+    "request_id": "27137374bd4f6c6572b58f75f75e0a49"
+}
