@@ -98,6 +98,7 @@ class EquityTrade:
     sequence_number: Optional[int] = None
     trf_id: Optional[int] = None
     trf_timestamp: Optional[int] = None
+    participant_timestamp: Optional[int] = None
 
     @staticmethod
     def from_dict(d):
@@ -115,6 +116,7 @@ class EquityTrade:
             d.get("q", None),
             d.get("trfi", None),
             d.get("trft", None),
+            d.get("pt", None),
         )
 
 
@@ -166,6 +168,7 @@ class EquityQuote:
     sequence_number: Optional[int] = None
     trf_id: Optional[int] = None
     trf_timestamp: Optional[int] = None
+    participant_timestamp: Optional[int] = None
 
     @staticmethod
     def from_dict(d):
@@ -185,6 +188,7 @@ class EquityQuote:
             d.get("q", None),
             d.get("trfi", None),
             d.get("trft", None),
+            d.get("pt", None),
         )
 
 

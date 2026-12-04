@@ -62,6 +62,8 @@ class FuturesContract:
     spread_tick_size: Optional[float] = None
     trade_tick_size: Optional[float] = None
     group_code: Optional[str] = None
+    provider_id: Optional[str] = None
+    provider_product_id: Optional[str] = None
 
     @staticmethod
     def from_dict(d):
@@ -83,6 +85,8 @@ class FuturesContract:
             spread_tick_size=d.get("spread_tick_size"),
             trade_tick_size=d.get("trade_tick_size"),
             group_code=d.get("group_code"),
+            provider_id=d.get("provider_id"),
+            provider_product_id=d.get("provider_product_id"),
         )
 
 
@@ -110,6 +114,10 @@ class FuturesProduct:
     trade_currency_code: Optional[str] = None
     unit_of_measure: Optional[str] = None
     unit_of_measure_qty: Optional[float] = None
+    clearing_symbol: Optional[str] = None
+    clearing_venue: Optional[str] = None
+    provider_id: Optional[str] = None
+    strategy_type: Optional[str] = None
 
     @staticmethod
     def from_dict(d):
@@ -131,6 +139,10 @@ class FuturesProduct:
             trade_currency_code=d.get("trade_currency_code"),
             unit_of_measure=d.get("unit_of_measure"),
             unit_of_measure_qty=d.get("unit_of_measure_qty"),
+            clearing_symbol=d.get("clearing_symbol"),
+            clearing_venue=d.get("clearing_venue"),
+            provider_id=d.get("provider_id"),
+            strategy_type=d.get("strategy_type"),
         )
 
 
