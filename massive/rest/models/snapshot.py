@@ -238,6 +238,7 @@ class OptionContractSnapshot:
     open_interest: Optional[float] = None
     underlying_asset: Optional[UnderlyingAsset] = None
     fair_market_value: Optional[float] = None
+    fmv_last_updated: Optional[int] = None
 
     @staticmethod
     def from_dict(d):
@@ -270,6 +271,7 @@ class OptionContractSnapshot:
                 else UnderlyingAsset.from_dict(d["underlying_asset"])
             ),
             fair_market_value=d.get("fmv", None),
+            fmv_last_updated=d.get("fmv_last_updated", None),
         )
 
 
@@ -531,6 +533,7 @@ class UniversalSnapshot:
     value: Optional[float] = None
     last_updated: Optional[int] = None
     timeframe: Optional[str] = None
+    fmv_last_updated: Optional[int] = None
 
     @staticmethod
     def from_dict(d):
@@ -579,4 +582,5 @@ class UniversalSnapshot:
             value=d.get("value"),
             last_updated=d.get("last_updated"),
             timeframe=d.get("timeframe"),
+            fmv_last_updated=d.get("fmv_last_updated"),
         )

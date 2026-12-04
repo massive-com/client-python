@@ -19,6 +19,7 @@ class Trade:
     trf_id: Optional[int] = None
     trf_timestamp: Optional[int] = None
     decimal_size: Optional[str] = None
+    received_timestamp: Optional[int] = None
 
     @staticmethod
     def from_dict(d):

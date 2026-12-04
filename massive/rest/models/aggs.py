@@ -15,6 +15,7 @@ class Agg:
     timestamp: Optional[int] = None
     transactions: Optional[int] = None
     otc: Optional[bool] = None
+    fractional_volume: Optional[str] = None
 
     @staticmethod
     def from_dict(d):
@@ -28,6 +29,7 @@ class Agg:
             d.get("t", None),
             d.get("n", None),
             d.get("otc", None),
+            d.get("dv", None),
         )
 
 
