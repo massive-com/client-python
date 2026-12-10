@@ -1114,14 +1114,14 @@ files = [
 
 [[package]]
 name = "types-setuptools"
-version = "84.2.0.20261122"
+version = "84.2.0.20261204"
 description = "Typing stubs for setuptools"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "types_setuptools-84.2.0.20261122-py3-none-any.whl", hash = "sha256:b8cec8f40ad925233859f59922d6cf3df069f31530394a429604cb9521b69ea7"},
-    {file = "types_setuptools-84.2.0.20261122.tar.gz", hash = "sha256:5c513edc18ac4e5feb11204c379e15c26b849127f569e8d5284e380986cbdcc8"},
+    {file = "types_setuptools-84.2.0.20261204-py3-none-any.whl", hash = "sha256:eb1862c900a64b45d72ce6c82456e300550e56a92498f52c8e841eff6dc01d70"},
+    {file = "types_setuptools-84.2.0.20261204.tar.gz", hash = "sha256:3965c19fe0184d73df7f3b1852e284491233b9b091ee036f0c26b80544c51762"},
 ]
 
 [[package]]
