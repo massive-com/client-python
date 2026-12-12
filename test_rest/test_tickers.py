@@ -1,3 +1,5 @@
+from unittest.mock import Mock, patch
+
 from massive.rest.models import (
     Ticker,
     TickerDetails,
@@ -259,3 +261,10 @@ class TickersTest(BaseTest):
         )
 
         self.assertEqual(expected, events)
+
+    def test_null_results(self):
+        # The API returns null instead of a list if there are no results
+        response = Mock(status=200, data=b'{"results": null, "status": "OK"}')
+        with patch.object(self.c.client, "request", return_value=response):
+            self.assertEqual(self.c.get_ticker_types("options"), [])
+            self.assertEqual(list(self.c.list_tickers()), [])
