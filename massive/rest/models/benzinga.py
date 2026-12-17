@@ -341,3 +341,210 @@ class BenzingaBullsBearsSay:
             last_updated=d.get("last_updated"),
             ticker=d.get("ticker"),
         )
+
+
+@modelclass
+class BenzingaCall:
+    "An earnings or conference call from Benzinga."
+
+    benzinga_call_id: Optional[str] = None
+    call_title: Optional[str] = None
+    company_name: Optional[str] = None
+    created: Optional[str] = None
+    description: Optional[str] = None
+    duration: Optional[int] = None
+    end_time: Optional[str] = None
+    exchange: Optional[str] = None
+    fiscal_period: Optional[str] = None
+    fiscal_year: Optional[int] = None
+    headline: Optional[str] = None
+    last_updated: Optional[str] = None
+    start_time: Optional[str] = None
+    status: Optional[str] = None
+    ticker: Optional[str] = None
+    webcast_url: Optional[str] = None
+
+    @staticmethod
+    def from_dict(d):
+        return BenzingaCall(
+            benzinga_call_id=d.get("benzinga_call_id"),
+            call_title=d.get("call_title"),
+            company_name=d.get("company_name"),
+            created=d.get("created"),
+            description=d.get("description"),
+            duration=d.get("duration"),
+            end_time=d.get("end_time"),
+            exchange=d.get("exchange"),
+            fiscal_period=d.get("fiscal_period"),
+            fiscal_year=d.get("fiscal_year"),
+            headline=d.get("headline"),
+            last_updated=d.get("last_updated"),
+            start_time=d.get("start_time"),
+            status=d.get("status"),
+            ticker=d.get("ticker"),
+            webcast_url=d.get("webcast_url"),
+        )
+
+
+@modelclass
+class BenzingaTranscriptSegment:
+    "One of the segments of a BenzingaTranscript."
+
+    confidence: Optional[float] = None
+    end_time: Optional[str] = None
+    segment_id: Optional[int] = None
+    sentiment: Optional[float] = None
+    speaker: Optional[str] = None
+    start_time: Optional[str] = None
+    text: Optional[str] = None
+
+    @staticmethod
+    def from_dict(d):
+        return BenzingaTranscriptSegment(
+            confidence=d.get("confidence"),
+            end_time=d.get("end_time"),
+            segment_id=d.get("segment_id"),
+            sentiment=d.get("sentiment"),
+            speaker=d.get("speaker"),
+            start_time=d.get("start_time"),
+            text=d.get("text"),
+        )
+
+
+@modelclass
+class BenzingaTranscript:
+    "An earnings or conference call transcript from Benzinga."
+
+    benzinga_call_id: Optional[str] = None
+    benzinga_transcript_id: Optional[str] = None
+    call_title: Optional[str] = None
+    company_name: Optional[str] = None
+    confidence_score: Optional[float] = None
+    created: Optional[str] = None
+    description: Optional[str] = None
+    duration: Optional[int] = None
+    end_time: Optional[str] = None
+    exchange: Optional[str] = None
+    fiscal_period: Optional[str] = None
+    fiscal_year: Optional[int] = None
+    headline: Optional[str] = None
+    language: Optional[str] = None
+    last_updated: Optional[str] = None
+    segments: Optional[List[BenzingaTranscriptSegment]] = None
+    start_time: Optional[str] = None
+    status: Optional[str] = None
+    ticker: Optional[str] = None
+    transcript_text: Optional[str] = None
+    transcription_mode: Optional[str] = None
+    webcast_url: Optional[str] = None
+
+    @staticmethod
+    def from_dict(d):
+        return BenzingaTranscript(
+            benzinga_call_id=d.get("benzinga_call_id"),
+            benzinga_transcript_id=d.get("benzinga_transcript_id"),
+            call_title=d.get("call_title"),
+            company_name=d.get("company_name"),
+            confidence_score=d.get("confidence_score"),
+            created=d.get("created"),
+            description=d.get("description"),
+            duration=d.get("duration"),
+            end_time=d.get("end_time"),
+            exchange=d.get("exchange"),
+            fiscal_period=d.get("fiscal_period"),
+            fiscal_year=d.get("fiscal_year"),
+            headline=d.get("headline"),
+            language=d.get("language"),
+            last_updated=d.get("last_updated"),
+            segments=(
+                [BenzingaTranscriptSegment.from_dict(x) for x in d["segments"]]
+                if d.get("segments") is not None
+                else None
+            ),
+            start_time=d.get("start_time"),
+            status=d.get("status"),
+            ticker=d.get("ticker"),
+            transcript_text=d.get("transcript_text"),
+            transcription_mode=d.get("transcription_mode"),
+            webcast_url=d.get("webcast_url"),
+        )
+
+
+@modelclass
+class BenzingaLiveTranscriptWord:
+    "One of the words of a BenzingaLiveTranscript."
+
+    confidence: Optional[float] = None
+    end: Optional[int] = None
+    start: Optional[int] = None
+    text: Optional[str] = None
+
+    @staticmethod
+    def from_dict(d):
+        return BenzingaLiveTranscriptWord(
+            confidence=d.get("confidence"),
+            end=d.get("end"),
+            start=d.get("start"),
+            text=d.get("text"),
+        )
+
+
+@modelclass
+class BenzingaLiveTranscript:
+    "One sentence of a live earnings or conference call transcript from Benzinga."
+
+    benzinga_call_id: Optional[str] = None
+    benzinga_transcript_id: Optional[str] = None
+    call_start_time: Optional[str] = None
+    call_title: Optional[str] = None
+    company_name: Optional[str] = None
+    confidence_score: Optional[float] = None
+    created: Optional[str] = None
+    cusip: Optional[str] = None
+    end_offset_ms: Optional[int] = None
+    exchange: Optional[str] = None
+    fiscal_period: Optional[str] = None
+    fiscal_year: Optional[int] = None
+    isin: Optional[str] = None
+    last_updated: Optional[str] = None
+    sentence: Optional[str] = None
+    sequence: Optional[int] = None
+    speaker: Optional[str] = None
+    start_offset_ms: Optional[int] = None
+    status: Optional[str] = None
+    ticker: Optional[str] = None
+    transcription_mode: Optional[str] = None
+    webcast_url: Optional[str] = None
+    words: Optional[List[BenzingaLiveTranscriptWord]] = None
+
+    @staticmethod
+    def from_dict(d):
+        return BenzingaLiveTranscript(
+            benzinga_call_id=d.get("benzinga_call_id"),
+            benzinga_transcript_id=d.get("benzinga_transcript_id"),
+            call_start_time=d.get("call_start_time"),
+            call_title=d.get("call_title"),
+            company_name=d.get("company_name"),
+            confidence_score=d.get("confidence_score"),
+            created=d.get("created"),
+            cusip=d.get("cusip"),
+            end_offset_ms=d.get("end_offset_ms"),
+            exchange=d.get("exchange"),
+            fiscal_period=d.get("fiscal_period"),
+            fiscal_year=d.get("fiscal_year"),
+            isin=d.get("isin"),
+            last_updated=d.get("last_updated"),
+            sentence=d.get("sentence"),
+            sequence=d.get("sequence"),
+            speaker=d.get("speaker"),
+            start_offset_ms=d.get("start_offset_ms"),
+            status=d.get("status"),
+            ticker=d.get("ticker"),
+            transcription_mode=d.get("transcription_mode"),
+            webcast_url=d.get("webcast_url"),
+            words=(
+                [BenzingaLiveTranscriptWord.from_dict(x) for x in d["words"]]
+                if d.get("words") is not None
+                else None
+            ),
+        )
