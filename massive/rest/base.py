@@ -167,6 +167,8 @@ class BaseClient:
             if result_key not in obj:
                 return []
             obj = obj[result_key]
+            if obj is None:
+                return []
 
         if deserializer:
             if type(obj) == list:
@@ -256,7 +258,7 @@ class BaseClient:
 
             if result_key not in decoded:
                 return []
-            for t in decoded[result_key]:
+            for t in decoded[result_key] or []:
                 yield deserializer(t)
             if not self.pagination or "next_url" not in decoded:
                 return
