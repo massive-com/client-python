@@ -3,12 +3,12 @@ Getting Started
 
 Requirements:
   - `Massive.com API key <https://massive.com/dashboard/api-keys>`_
-  - `Python >= 3.8 <https://www.python.org/downloads/>`_
-  - `This package <https://pypi.org/project/massive-api-client/>`_
+  - `Python >= 3.10 <https://www.python.org/downloads/>`_
+  - `This package <https://pypi.org/project/massive/>`_
 
 .. code-block:: shell
 
-    pip install massive-api-client
+    pip install massive
 
 HTTP client usage
 -----------------
@@ -55,7 +55,7 @@ If it is a paginated :code:`list_*` response it's up to you to handle the "next_
 
 To provide your own JSON processing library (exposing loads/dumps functions) pass :code:`custom_json=my_module`:
 
-.. literalinclude:: ../../examples/websocket/custom-json-get.py
+.. literalinclude:: ../../examples/rest/custom-json-get.py
 
 WebSocket client usage
 ----------------------

@@ -7,7 +7,7 @@ client = WebSocketClient()  # MASSIVE_API_KEY environment variable is used
 
 # docs
 # https://massive.com/docs/stocks/ws_stocks_am
-# https://massive-api-client.readthedocs.io/en/latest/WebSocket.html#
+# https://massive.readthedocs.io/en/latest/WebSocket.html#
 
 # aggregates (per minute)
 # client.subscribe("AM.*") # all aggregates

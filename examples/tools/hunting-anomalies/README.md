@@ -18,7 +18,7 @@ This repository contains all the necessary scripts and data directories used in 
 
 ### Running the Tutorial
 
-1. **Ensure Python 3.8+ is installed:** Check your Python version and ensure all required libraries (massive-api-client, pandas, pickle, and argparse) are installed.
+1. **Ensure Python 3.8+ is installed:** Check your Python version and ensure all required libraries (massive, pandas, pickle, and argparse) are installed.
 
 2. **Set up your API key:** Make sure you have an active paid Massive.com Stock subscription for accessing Flat Files. Set up your API key in your environment or directly in the scripts where required.
 

@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/crypto/get_v3_trades__cryptoticker
-# https://massive-api-client.readthedocs.io/en/latest/Trades.html#massive.RESTClient.list_trades
+# https://massive.readthedocs.io/en/latest/Trades.html#massive.RESTClient.list_trades
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

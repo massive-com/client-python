@@ -6,7 +6,7 @@ from massive.rest.models import (
 
 # docs
 # https://massive.com/docs/forex/get_v2_snapshot_locale_global_markets_forex_tickers
-# https://massive-api-client.readthedocs.io/en/latest/Snapshot.html#get-all-snapshots
+# https://massive.readthedocs.io/en/latest/Snapshot.html#get-all-snapshots
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

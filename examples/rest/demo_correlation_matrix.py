@@ -19,7 +19,7 @@ Before running this script, there are 4 prerequisites:
    - massive's python-client library
 
    You can likely run:
-   pip install pandas numpy seaborn matplotlib massive-api-client
+   pip install pandas numpy seaborn matplotlib massive
 
 2) API Key: You will need a Massive API key to fetch the stock data. This can
    be set manually in the script below, or you can set an environment variable

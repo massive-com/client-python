@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/indices/get_v2_aggs_ticker__indicesticker__range__multiplier___timespan___from___to
-# https://massive-api-client.readthedocs.io/en/latest/Aggs.html#massive.RESTClient.list_aggs
+# https://massive.readthedocs.io/en/latest/Aggs.html#massive.RESTClient.list_aggs
 
 # API key injected below for easy use. If not provided, the script will attempt
 # to use the environment variable "MASSIVE_API_KEY".

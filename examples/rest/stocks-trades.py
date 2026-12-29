@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/stocks/get_v3_trades__stockticker
-# https://massive-api-client.readthedocs.io/en/latest/Trades.html#massive.RESTClient.list_trades
+# https://massive.readthedocs.io/en/latest/Trades.html#massive.RESTClient.list_trades
 
 # Trade data refers to the tick records of individual transactions that have
 # taken place in a financial market, such as the price, size, and time of

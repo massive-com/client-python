@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/stocks/get_vx_reference_financials
-# https://massive-api-client.readthedocs.io/en/latest/vX.html#list-stock-financials
+# https://massive.readthedocs.io/en/latest/vX.html#list-stock-financials
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used
