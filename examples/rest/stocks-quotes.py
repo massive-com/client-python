@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/stocks/get_v3_quotes__stockticker
-# https://massive-api-client.readthedocs.io/en/latest/Quotes.html#list-quotes
+# https://massive.readthedocs.io/en/latest/Quotes.html#list-quotes
 
 # NBBO (National Best Bid and Offer) is a term used in the financial industry
 # to describe the best bid and offer prices for a particular stock or security

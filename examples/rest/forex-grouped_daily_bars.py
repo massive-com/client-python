@@ -3,7 +3,7 @@ import pprint
 
 # docs
 # https://massive.com/docs/forex/get_v2_aggs_grouped_locale_global_market_fx__date
-# https://massive-api-client.readthedocs.io/en/latest/Aggs.html#get-grouped-daily-aggs
+# https://massive.readthedocs.io/en/latest/Aggs.html#get-grouped-daily-aggs
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

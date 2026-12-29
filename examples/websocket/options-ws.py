@@ -4,7 +4,7 @@ from typing import List
 
 # docs
 # https://massive.com/docs/options/ws_getting-started
-# https://massive-api-client.readthedocs.io/en/latest/WebSocket.html
+# https://massive.readthedocs.io/en/latest/WebSocket.html
 
 # client = WebSocketClient("XXXXXX") # hardcoded api_key is used
 client = WebSocketClient(

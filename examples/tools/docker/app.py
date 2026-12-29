@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/stocks/get_v2_aggs_ticker__stocksticker__range__multiplier___timespan___from___to
-# https://massive-api-client.readthedocs.io/en/latest/Aggs.html#massive.RESTClient.list_aggs
+# https://massive.readthedocs.io/en/latest/Aggs.html#massive.RESTClient.list_aggs
 
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used
 

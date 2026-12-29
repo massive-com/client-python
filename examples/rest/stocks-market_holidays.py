@@ -5,7 +5,7 @@ from massive.rest.models import (
 
 # docs
 # https://massive.com/docs/stocks/get_v1_marketstatus_upcoming
-# https://massive-api-client.readthedocs.io/en/latest/Reference.html#get-market-holidays
+# https://massive.readthedocs.io/en/latest/Reference.html#get-market-holidays
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

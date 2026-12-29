@@ -5,7 +5,7 @@ from massive.rest.models import (
 
 # docs
 # https://massive.com/docs/crypto/get_v2_snapshot_locale_global_markets_crypto__direction
-# https://massive-api-client.readthedocs.io/en/latest/Snapshot.html#get-gainers-losers-snapshot
+# https://massive.readthedocs.io/en/latest/Snapshot.html#get-gainers-losers-snapshot
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

@@ -9,7 +9,7 @@ import os
 
 # docs
 # https://massive.com/docs/stocks/ws_stocks_am
-# https://massive-api-client.readthedocs.io/en/latest/WebSocket.html#
+# https://massive.readthedocs.io/en/latest/WebSocket.html#
 
 # This program connects to the Massive WebSocket API, authenticates the
 # connection, and subscribes to receive trades. Every 5 seconds, it counts

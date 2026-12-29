@@ -1,6 +1,6 @@
 # Dockerized Python Application with Massive API Client
 
-This Docker setup provides a ready-to-use environment for running Python scripts that utilize the `massive-api-client` for financial data processing. It encapsulates the Python environment and the `massive-api-client` library in a Docker container, making it easy to deploy and run the application consistently across any system with Docker installed. This approach is particularly useful for developers looking to integrate Massive's financial data APIs into their applications without worrying about environment inconsistencies.
+This Docker setup provides a ready-to-use environment for running Python scripts that utilize the `massive` library for financial data processing. It encapsulates the Python environment and the `massive` library in a Docker container, making it easy to deploy and run the application consistently across any system with Docker installed. This approach is particularly useful for developers looking to integrate Massive's financial data APIs into their applications without worrying about environment inconsistencies.
 
 ### Prerequisites
 
@@ -38,4 +38,4 @@ Replace `<your_api_key>` with your actual Massive API key. This command starts a
 ### Additional Notes
 
 - The Docker setup provided here is a very basic example. Depending on your specific requirements, you might need to customize the Dockerfile, such as adding volume mounts for persistent data or exposing ports for network communication.
-- For more details on using the Massive API and the `massive-api-client` library, please refer to the [Massive documentation](https://massive.com/docs), the [massive-com/client-python](https://github.com/massive-com/client-python) repo, or the [massive-api-client documentation](https://massive-api-client.readthedocs.io/en/latest/).
+- For more details on using the Massive API and the `massive` library, please refer to the [Massive documentation](https://massive.com/docs), the [massive-com/client-python](https://github.com/massive-com/client-python) repo, or the [Python client documentation](https://massive.readthedocs.io/en/latest/).

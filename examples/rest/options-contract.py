@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/options/get_v3_reference_options_contracts__options_ticker
-# https://massive-api-client.readthedocs.io/en/latest/Contracts.html
+# https://massive.readthedocs.io/en/latest/Contracts.html
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

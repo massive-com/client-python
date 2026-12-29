@@ -5,7 +5,7 @@ from massive.rest.models import (
 
 # docs
 # https://massive.com/docs/stocks/get_v2_reference_news
-# https://massive-api-client.readthedocs.io/en/latest/Reference.html#list-ticker-news
+# https://massive.readthedocs.io/en/latest/Reference.html#list-ticker-news
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

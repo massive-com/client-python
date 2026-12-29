@@ -18,12 +18,9 @@ os.environ['MASSIVE_API_KEY'] = 'MASSIVE_API_KEY'
 
 # -- Project information -----------------------------------------------------
 
-project = 'massive-api-client'
+project = 'massive'
 copyright = '2022, Massive.com'
 author = 'Massive.com'
-
-# The full version, including alpha/beta/rc tags
-release = '0.3.0'
 
 
 # -- General configuration ---------------------------------------------------

@@ -2,7 +2,7 @@ from massive import RESTClient
 
 # docs
 # https://massive.com/docs/indices/get_v1_open-close__indicesticker___date
-# https://massive-api-client.readthedocs.io/en/latest/Aggs.html#get-daily-open-close-agg
+# https://massive.readthedocs.io/en/latest/Aggs.html#get-daily-open-close-agg
 
 # client = RESTClient("XXXXXX") # hardcoded api_key is used
 client = RESTClient()  # MASSIVE_API_KEY environment variable is used

@@ -36,7 +36,7 @@ Setting up and visualizing the stock market's current conditions is straightforw
 
 2. Install the necessary Python packages. 
    ```
-   pip install -U massive-api-client
+   pip install -U massive
    ```
 
 3. Store your Massive.com API key securely, or set it as an environment variable:
