@@ -1,2 +1,11 @@
-sphinx-autodoc-typehints~=1.19.2
-websockets>=10.3,<17.0
+# Docs toolchain, used by Read the Docs (.readthedocs.yml) and for local builds:
+#   python3.13 -m venv .venv-docs && .venv-docs/bin/pip install -r docs/requirements.txt
+#   .venv-docs/bin/sphinx-build -b html docs/source docs/build
+# Needs Python 3.13+ (Sphinx 9.2). Kept out of pyproject.toml because the SDK supports Python 3.10.
+sphinx~=9.2
+sphinx-rtd-theme~=3.1.1
+sphinx-autodoc-typehints~=3.6
+docutils>=0.23.1
+websockets>=14.0
+urllib3>=1.26.9
+certifi>=2022.5.18
