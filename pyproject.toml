@@ -35,7 +35,7 @@ mypy = "^2.5"
 types-urllib3 = "^1.26.25"
 types-certifi = "^2021.10.8"
 types-setuptools = "^84.2.0"
-pook = "^2.1.6"
+pook = "^2.3.0"
 
 # orjson is only used by examples/*/custom-json*.py and isn't a dependency of the SDK.
 [[tool.mypy.overrides]]

@@ -505,14 +505,14 @@ test = ["appdirs (==1.4.4)", "pytest (>=7.2)", "pytest-cov (>=4)", "pytest-mock 
 
 [[package]]
 name = "pook"
-version = "2.1.6"
+version = "2.3.0"
 description = "HTTP traffic mocking and expectations made easy"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "pook-2.1.6-py3-none-any.whl", hash = "sha256:e14e710118a9193cb0e08bce2908309b9e0aa1b213b4a151c235c1f549f6eb55"},
-    {file = "pook-2.1.6.tar.gz", hash = "sha256:7cfcc98ffd1452d7174d0025fef7949549d8f2604a6f11de4d738647fa0ae9ec"},
+    {file = "pook-2.3.0-py3-none-any.whl", hash = "sha256:f8b18ad7a49d57b4dc661fc49ba83178e1fafc68e01f400a7f5bca1539c5cbae"},
+    {file = "pook-2.3.0.tar.gz", hash = "sha256:2a8d2088d5fc6940ed10660924b97344d1d07bb419181c4cac5057d95e87e315"},
 ]
 
 [package.dependencies]
@@ -832,4 +832,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10"
-content-hash = "e22b67a85712627bee331320c7fe214575e7a12cee89fb272509a1915b8dd34f"
+content-hash = "46e115dae1d3ea3596385ee43a5496a8aaff3e8d050b184a0c6f8368362b5207"
