@@ -40,7 +40,11 @@ sphinx-autodoc-typehints = "^3.0.1"
 types-certifi = "^2021.10.8"
 types-setuptools = "^84.2.0"
 pook = "^2.1.6"
-orjson = "^3.11.6"
+
+# orjson is only used by examples/*/custom-json*.py and isn't a dependency of the SDK.
+[[tool.mypy.overrides]]
+module = ["orjson"]
+ignore_missing_imports = true
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
