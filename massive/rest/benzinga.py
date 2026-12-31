@@ -13,6 +13,9 @@ from .models.benzinga import (
     BenzingaNews,
     BenzingaRating,
     BenzingaBullsBearsSay,
+    BenzingaCall,
+    BenzingaTranscript,
+    BenzingaLiveTranscript,
 )
 from .models.common import Sort
 from .models.request import RequestOptionBuilder
@@ -518,5 +521,170 @@ class BenzingaClient(BaseClient):
             params=self._get_params(self.list_benzinga_bulls_bears_say, locals()),
             raw=raw,
             deserializer=BenzingaBullsBearsSay.from_dict,
+            options=options,
+        )
+
+    def list_benzinga_calls(
+        self,
+        ticker: Optional[str] = None,
+        ticker_any_of: Optional[str] = None,
+        ticker_gt: Optional[str] = None,
+        ticker_gte: Optional[str] = None,
+        ticker_lt: Optional[str] = None,
+        ticker_lte: Optional[str] = None,
+        benzinga_call_id: Optional[str] = None,
+        benzinga_call_id_any_of: Optional[str] = None,
+        benzinga_call_id_gt: Optional[str] = None,
+        benzinga_call_id_gte: Optional[str] = None,
+        benzinga_call_id_lt: Optional[str] = None,
+        benzinga_call_id_lte: Optional[str] = None,
+        status: Optional[str] = None,
+        status_any_of: Optional[str] = None,
+        start_time: Optional[str] = None,
+        start_time_gt: Optional[str] = None,
+        start_time_gte: Optional[str] = None,
+        start_time_lt: Optional[str] = None,
+        start_time_lte: Optional[str] = None,
+        last_updated: Optional[str] = None,
+        last_updated_gt: Optional[str] = None,
+        last_updated_gte: Optional[str] = None,
+        last_updated_lt: Optional[str] = None,
+        last_updated_lte: Optional[str] = None,
+        fiscal_year: Optional[int] = None,
+        fiscal_year_gt: Optional[int] = None,
+        fiscal_year_gte: Optional[int] = None,
+        fiscal_year_lt: Optional[int] = None,
+        fiscal_year_lte: Optional[int] = None,
+        fiscal_period: Optional[str] = None,
+        fiscal_period_any_of: Optional[str] = None,
+        fiscal_period_gt: Optional[str] = None,
+        fiscal_period_gte: Optional[str] = None,
+        fiscal_period_lt: Optional[str] = None,
+        fiscal_period_lte: Optional[str] = None,
+        limit: Optional[int] = None,
+        sort: Optional[Union[str, Sort]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        raw: bool = False,
+        options: Optional[RequestOptionBuilder] = None,
+    ) -> Union[Iterator[BenzingaCall], HTTPResponse]:
+        """
+        Earnings and conference calls from Benzinga, one row per call with its current details: title, company, fiscal period, schedule and status, kept current as Benzinga updates them.
+
+        Endpoint: GET /benzinga/v1/calls
+        """
+        url = "/benzinga/v1/calls"
+
+        return self._paginate(
+            path=url,
+            params=self._get_params(self.list_benzinga_calls, locals()),
+            result_key="results",
+            deserializer=BenzingaCall.from_dict,
+            raw=raw,
+            options=options,
+        )
+
+    def list_benzinga_transcripts(
+        self,
+        ticker: Optional[str] = None,
+        ticker_any_of: Optional[str] = None,
+        ticker_gt: Optional[str] = None,
+        ticker_gte: Optional[str] = None,
+        ticker_lt: Optional[str] = None,
+        ticker_lte: Optional[str] = None,
+        benzinga_call_id: Optional[str] = None,
+        benzinga_call_id_any_of: Optional[str] = None,
+        benzinga_call_id_gt: Optional[str] = None,
+        benzinga_call_id_gte: Optional[str] = None,
+        benzinga_call_id_lt: Optional[str] = None,
+        benzinga_call_id_lte: Optional[str] = None,
+        transcription_mode: Optional[str] = None,
+        transcription_mode_any_of: Optional[str] = None,
+        transcription_mode_gt: Optional[str] = None,
+        transcription_mode_gte: Optional[str] = None,
+        transcription_mode_lt: Optional[str] = None,
+        transcription_mode_lte: Optional[str] = None,
+        status: Optional[str] = None,
+        status_any_of: Optional[str] = None,
+        start_time: Optional[str] = None,
+        start_time_gt: Optional[str] = None,
+        start_time_gte: Optional[str] = None,
+        start_time_lt: Optional[str] = None,
+        start_time_lte: Optional[str] = None,
+        last_updated: Optional[str] = None,
+        last_updated_gt: Optional[str] = None,
+        last_updated_gte: Optional[str] = None,
+        last_updated_lt: Optional[str] = None,
+        last_updated_lte: Optional[str] = None,
+        fiscal_year: Optional[int] = None,
+        fiscal_year_gt: Optional[int] = None,
+        fiscal_year_gte: Optional[int] = None,
+        fiscal_year_lt: Optional[int] = None,
+        fiscal_year_lte: Optional[int] = None,
+        fiscal_period: Optional[str] = None,
+        fiscal_period_any_of: Optional[str] = None,
+        fiscal_period_gt: Optional[str] = None,
+        fiscal_period_gte: Optional[str] = None,
+        fiscal_period_lt: Optional[str] = None,
+        fiscal_period_lte: Optional[str] = None,
+        limit: Optional[int] = None,
+        sort: Optional[Union[str, Sort]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        raw: bool = False,
+        options: Optional[RequestOptionBuilder] = None,
+    ) -> Union[Iterator[BenzingaTranscript], HTTPResponse]:
+        """
+        Earnings and conference call transcripts from Benzinga, one row per transcript of each call's current version (live and final transcripts when both exist), with call details and confidence scores, kept current as Benzinga updates them.
+
+        Endpoint: GET /benzinga/v1/transcripts
+        """
+        url = "/benzinga/v1/transcripts"
+
+        return self._paginate(
+            path=url,
+            params=self._get_params(self.list_benzinga_transcripts, locals()),
+            result_key="results",
+            deserializer=BenzingaTranscript.from_dict,
+            raw=raw,
+            options=options,
+        )
+
+    def list_benzinga_live_transcripts(
+        self,
+        ticker: Optional[str] = None,
+        ticker_any_of: Optional[str] = None,
+        ticker_gt: Optional[str] = None,
+        ticker_gte: Optional[str] = None,
+        ticker_lt: Optional[str] = None,
+        ticker_lte: Optional[str] = None,
+        status: Optional[str] = None,
+        status_any_of: Optional[str] = None,
+        status_gt: Optional[str] = None,
+        status_gte: Optional[str] = None,
+        status_lt: Optional[str] = None,
+        status_lte: Optional[str] = None,
+        last_updated: Optional[str] = None,
+        last_updated_gt: Optional[str] = None,
+        last_updated_gte: Optional[str] = None,
+        last_updated_lt: Optional[str] = None,
+        last_updated_lte: Optional[str] = None,
+        limit: Optional[int] = None,
+        sort: Optional[Union[str, Sort]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        raw: bool = False,
+        options: Optional[RequestOptionBuilder] = None,
+    ) -> Union[Iterator[BenzingaLiveTranscript], HTTPResponse]:
+        """
+        Real-time, sentence-by-sentence transcripts of earnings calls and other corporate conference calls from Benzinga, delivered while the call is in progress and kept for 48 hours.
+
+        Endpoint: GET /benzinga/v1/live-transcripts
+        """
+        url = "/benzinga/v1/live-transcripts"
+
+        return self._paginate(
+            path=url,
+            params=self._get_params(self.list_benzinga_live_transcripts, locals()),
+            result_key="results",
+            deserializer=BenzingaLiveTranscript.from_dict,
+            raw=raw,
             options=options,
         )

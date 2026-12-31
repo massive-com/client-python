@@ -28,6 +28,17 @@ class Market(Enum):
     Forex = "forex"
     Crypto = "crypto"
     Indices = "indices"
+    # Indices business feeds, one connection per feed. Use with Feed.Business
+    # (real-time) or Feed.DelayedBusiness (15-minute delayed).
+    IndicesCboeMain = "indices/cboe-main"
+    IndicesCboeCGI = "indices/cboe-cgi"
+    IndicesCboeFTSE = "indices/cboe-ftse"
+    IndicesCboeMSCI = "indices/cboe-msci"
+    IndicesCboeCCCY = "indices/cboe-cccy"
+    IndicesCboeINAV = "indices/cboe-inav"
+    IndicesCboeMorningstar = "indices/cboe-mstar"
+    IndicesNasdaqGIDS = "indices/nasdaq-gids"
+    IndicesCMEDowJones = "indices/cme-dow-jones"
     Futures = "futures"  # CME, CBOT, NYMEX, and COMEX
     FuturesCME = "futures/cme"
     FuturesCBOT = "futures/cbot"

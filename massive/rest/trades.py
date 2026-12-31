@@ -6,6 +6,7 @@ from .models import (
     CryptoTrade,
     OptionsUnusualTrade,
     OptionsAdminMessage,
+    OptionsFlexTrade,
     Sort,
     Order,
 )
@@ -172,6 +173,37 @@ class TradesClient(BaseClient):
             params=self._get_params(self.list_options_admin_messages, locals()),
             result_key="results",
             deserializer=OptionsAdminMessage.from_dict,
+            raw=raw,
+            options=options,
+        )
+
+    def list_options_flex_trades(
+        self,
+        timestamp: Optional[Union[str, int, datetime, date]] = None,
+        timestamp_gt: Optional[Union[str, int, datetime, date]] = None,
+        timestamp_gte: Optional[Union[str, int, datetime, date]] = None,
+        timestamp_lt: Optional[Union[str, int, datetime, date]] = None,
+        timestamp_lte: Optional[Union[str, int, datetime, date]] = None,
+        underlying_ticker: Optional[str] = None,
+        underlying_ticker_any_of: Optional[str] = None,
+        limit: Optional[int] = None,
+        sort: Optional[Union[str, Sort]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        raw: bool = False,
+        options: Optional[RequestOptionBuilder] = None,
+    ) -> Union[Iterator[OptionsFlexTrade], HTTPResponse]:
+        """
+        FLEX option trades parsed from OPRA administrative messages, with multi-leg packages, delta-adjusted-at-close (DAC) adjustments and cancels linked. One record per FLEX print. Cboe (exchange 302) only for now.
+
+        Endpoint: GET /options/v1/flex-trades
+        """
+        url = "/options/v1/flex-trades"
+
+        return self._paginate(
+            path=url,
+            params=self._get_params(self.list_options_flex_trades, locals()),
+            result_key="results",
+            deserializer=OptionsFlexTrade.from_dict,
             raw=raw,
             options=options,
         )

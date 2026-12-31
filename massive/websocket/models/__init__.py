@@ -11,6 +11,14 @@ class FromDictProtocol(Protocol):
         pass
 
 
+# Every indices market, the combined feed and each business feed, carries the
+# same events.
+INDICES_EVENTS: Dict[str, Type[FromDictProtocol]] = {
+    "A": EquityAgg,
+    "AM": EquityAgg,
+    "V": IndexValue,
+}
+
 # Define the mapping of market and event type to model class
 MARKET_EVENT_MAP: Dict[Market, Dict[str, Type[FromDictProtocol]]] = {
     Market.Stocks: {
@@ -32,11 +40,16 @@ MARKET_EVENT_MAP: Dict[Market, Dict[str, Type[FromDictProtocol]]] = {
         "LV": LaunchpadValue,
         "AD": OptionsAdmin,
     },
-    Market.Indices: {
-        "A": EquityAgg,
-        "AM": EquityAgg,
-        "V": IndexValue,
-    },
+    Market.Indices: INDICES_EVENTS,
+    Market.IndicesCboeMain: INDICES_EVENTS,
+    Market.IndicesCboeCGI: INDICES_EVENTS,
+    Market.IndicesCboeFTSE: INDICES_EVENTS,
+    Market.IndicesCboeMSCI: INDICES_EVENTS,
+    Market.IndicesCboeCCCY: INDICES_EVENTS,
+    Market.IndicesCboeINAV: INDICES_EVENTS,
+    Market.IndicesCboeMorningstar: INDICES_EVENTS,
+    Market.IndicesNasdaqGIDS: INDICES_EVENTS,
+    Market.IndicesCMEDowJones: INDICES_EVENTS,
     Market.Futures: {
         "A": FuturesAgg,
         "AM": FuturesAgg,
