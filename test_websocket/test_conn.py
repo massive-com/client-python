@@ -2,6 +2,7 @@ from massive import WebSocketClient
 from base_ws import BaseTest
 from mock_server import subs, port
 import asyncio
+import unittest
 from massive.websocket import EquityTrade
 
 
@@ -69,3 +70,39 @@ class WebSocketsTest(BaseTest):
         c.unsubscribe("T.*")
         self.assertEqual(subs, set())
         await c.close()
+
+
+class WebSocketWildcardSubTest(unittest.TestCase):
+    def test_subscribe_wildcard_uses_topic_delimiter_on_active_subs(self):
+        c = WebSocketClient(api_key="test", feed="localhost:0", secure=False)
+        c.subs = {"A.AAPL", "AM.AAPL"}
+        c.scheduled_subs = {"A.AAPL", "AM.AAPL"}
+        c.subscribe("A.*")
+        self.assertEqual(c.scheduled_subs, {"A.*", "AM.AAPL"})
+
+    def test_subscribe_wildcard_handles_pending_subs_with_delimiter(self):
+        c = WebSocketClient(
+            api_key="test",
+            feed="localhost:0",
+            secure=False,
+            subscriptions=["A.AAPL", "AM.AAPL"],
+        )
+        c.subscribe("A.*")
+        self.assertEqual(c.scheduled_subs, {"A.*", "AM.AAPL"})
+
+    def test_unsubscribe_wildcard_uses_topic_delimiter_on_active_subs(self):
+        c = WebSocketClient(api_key="test", feed="localhost:0", secure=False)
+        c.subs = {"A.AAPL", "AM.AAPL"}
+        c.scheduled_subs = {"A.AAPL", "AM.AAPL"}
+        c.unsubscribe("A.*")
+        self.assertEqual(c.scheduled_subs, {"AM.AAPL"})
+
+    def test_unsubscribe_wildcard_handles_pending_subs_with_delimiter(self):
+        c = WebSocketClient(
+            api_key="test",
+            feed="localhost:0",
+            secure=False,
+            subscriptions=["A.*", "A.AAPL", "AM.AAPL"],
+        )
+        c.unsubscribe("A.*")
+        self.assertEqual(c.scheduled_subs, {"AM.AAPL"})
