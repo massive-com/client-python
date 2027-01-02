@@ -284,8 +284,9 @@ class WebSocketClient:
             self.scheduled_subs.add(s)
             # If user subs to X.*, remove other X.\w+
             if sym == "*":
-                for t in list(self.subs):
-                    if t.startswith(topic):
+                prefix = f"{topic}."
+                for t in list(self.subs | self.scheduled_subs):
+                    if t != s and t.startswith(prefix):
                         self.scheduled_subs.discard(t)
 
         self.schedule_resub = True
@@ -305,8 +306,9 @@ class WebSocketClient:
 
             # If user unsubs to X.*, remove other X.\w+
             if sym == "*":
-                for t in list(self.subs):
-                    if t.startswith(topic):
+                prefix = f"{topic}."
+                for t in list(self.subs | self.scheduled_subs):
+                    if t.startswith(prefix):
                         self.scheduled_subs.discard(t)
 
         self.schedule_resub = True
